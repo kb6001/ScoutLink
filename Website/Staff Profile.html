@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Staff Profile - ScoutLink</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="Style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <span class="brand">
+        <img src="images/ScoutLink Logo.PNG" class="logo" alt="ScoutLink" />
+        <span class="brand-name">ScoutLink</span>
+      </span>
+      <nav class="nav-links">
+        <a href="about.html">About</a>
+        <a href="recruitment.html">Recruitment</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="login-main.html" id="loginBtn" class="login-link">Login/Sign Up</a>
+        <a href="#" id="profilePic" class="profile-pic-link hidden">
+          <img src="" id="profileImg" class="round-profile-img" alt="Profile Photo" />
+        </a>
+      </nav>
+    </div>
+  </header>
+  <section class="profile-section" style="max-width:900px; margin:100px auto; padding:24px; text-align:left">
+    <h1>Staff Profile</h1>
+    <form id="staffProfileForm">
+      <label>Full Name: <input type="text" name="name" required /></label><br/>
+      <label>Surname: <input type="text" name="surname" required /></label><br/>
+      <label>ID Number: <input type="text" name="idNumber" required /></label><br/>
+      <label>Email: <input type="email" name="email" required /></label><br/>
+      <label>Date of Birth: <input type="date" name="dob" required /></label><br/>
+      <label>University: <input type="text" name="university" required /></label><br/>
+      <label>Staff ID: <input type="text" name="staffId" required /></label><br/>
+      <label>Previous Schools/Universities: <input type="text" name="previousSchools" /></label><br/>
+      <button type="submit">Save Profile</button>
+    </form>
+  </section>
+  <footer class="footer">
+    <p>© 2025 ScoutLink. All rights reserved.</p>
+  </footer>
+  <script src="Script.js"></script>
+  <script>
+    // TODO: Load staff profile info on page load
+    document.getElementById("staffProfileForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Profile saved successfully!");
+      // Send updated info to backend on save
+    });
+  </script>
+</body>
+</html>

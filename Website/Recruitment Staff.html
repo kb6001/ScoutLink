@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Recruitment - University Staff - ScoutLink</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="Style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="home.html" class="brand">
+        <img src="images/ScoutLink Logo.PNG" alt="ScoutLink logo" class="logo" />
+        <span class="brand-name">ScoutLink</span>
+      </a>
+      <nav class="nav-links">
+        <a href="about.html">About</a>
+        <a href="recruitment.html">Recruitment</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="login-main.html" id="loginBtn" class="login-link">Login/Sign Up</a>
+        <a href="#" id="profilePic" class="profile-pic-link hidden">
+          <img src="" id="profileImg" alt="Profile Photo" class="round-profile-img" />
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="recruitment-section" style="max-width: 900px; margin: 100px auto; padding: 20px;">
+    <h1>Search Players & Stats</h1>
+    <form id="searchForm" style="display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-end;">
+      <label>
+        Province:
+        <select name="province" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+          <option value="">All</option>
+          <option value="province1">Province 1</option>
+          <option value="province2">Province 2</option>
+          <!-- Add actual provinces -->
+        </select>
+      </label>
+
+      <label>
+        Sport:
+        <select name="sport" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+          <option value="">All</option>
+          <option value="cricket">Cricket</option>
+          <option value="hockey">Hockey</option>
+          <option value="rugby">Rugby</option>
+          <option value="netball">Netball</option>
+          <option value="soccer">Soccer</option>
+        </select>
+      </label>
+
+      <button type="submit" style="padding: 12px; background-color: #F9A825; border: none; color: white; font-weight: bold; font-size: 1rem; border-radius: 6px; cursor: pointer;">
+        Search
+      </button>
+    </form>
+
+    <div id="results" style="margin-top: 30px;">
+      <!-- Search results will appear here -->
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 ScoutLink. All rights reserved.</p>
+  </footer>
+
+  <script src="Script.js"></script>
+  <script>
+    document.getElementById("searchForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const province = form.province.value;
+      const sport = form.sport.value;
+
+      // TODO: Replace with backend API URL
+      const apiUrl = `http://localhost:3000/api/search?province=${encodeURIComponent(province)}&sport=${encodeURIComponent(sport)}`;
+
+      const resultsDiv = document.getElementById("results");
+      resultsDiv.innerHTML = "<p>Loading results...</p>";
+
+      try {
+        const response = await fetch(apiUrl);
+        if (!response.ok) throw new Error("Network response was not ok");
+        const data = await response.json();
+
+        if (data.length === 0) {
+          resultsDiv.innerHTML = "<p>No players found matching criteria.</p>";
+          return;
+        }
+
+        let html = '<table style="width: 100%; border-collapse: collapse;">';
+        html += `<tr style="background:#F9A825; color:#fff;">
+          <th style="padding: 8px; border: 1px solid #ddd;">Name</th>
+          <th style="padding: 8px; border: 1px solid #ddd;">Sport</th>
+          <th style="padding: 8px; border: 1px solid #ddd;">Province</th>
+          <th style="padding: 8px; border: 1px solid #ddd;">Stats</th>
+        </tr>`;
+
+        data.forEach(player => {
+          html += `<tr>
+              <td style="padding: 8px; border: 1px solid #ddd;">${player.name}</td>
+              <td style="padding: 8px; border: 1px solid #ddd;">${player.sport}</td>
+              <td style="padding: 8px; border: 1px solid #ddd;">${player.province}</td>
+              <td style="padding: 8px; border: 1px solid #ddd;">${player.statsSummary}</td>
+            </tr>`;
+        });
+
+        html += '</table>';
+        resultsDiv.innerHTML = html;
+      } catch (error) {
+        resultsDiv.innerHTML = "<p>Error loading search results.</p>";
+        console.error(error);
+      }
+    });
+  </script>
+</body>
+</html>

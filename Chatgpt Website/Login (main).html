@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | ScoutLink</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<header class="navbar">
+  <div class="nav-container">
+    <a href="Home.html" class="brand">
+  <img src="images/ScoutLink Logo.PNG" class="logo" alt="ScoutLink logo">
+  <span class="brand-name">ScoutLink</span>
+</a>
+
+    <nav class="nav-links">
+      <a href="about.html">About</a>
+      <a href="recruitment.html">Recruitment</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="Login (main).html" class="login-link">Login/Sign Up</a>
+    </nav>
+  </div>
+</header>
+<body>
+  <section class="login-section">
+    <h1>Login / Sign Up</h1>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <select id="userType" required>
+        <option value="">Select User Type</option>
+        <option value="student">Student</option>
+        <option value="staff">University Staff</option>
+      </select>
+      <button type="submit">Login</button>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 ScoutLink. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
